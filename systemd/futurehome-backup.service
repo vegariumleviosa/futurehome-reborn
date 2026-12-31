@@ -1,0 +1,14 @@
+[Unit]
+Description=Futurehome Automatic Backup
+After=docker.service
+Requires=docker.service
+RequiresMountsFor=/mnt/futurehome-storage
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/futurehome-reborn/backup.env
+ExecStart=/usr/local/sbin/futurehome-backup.sh
+TimeoutStartSec=900
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

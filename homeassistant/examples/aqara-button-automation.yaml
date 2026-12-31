@@ -1,0 +1,20 @@
+# Paste in HA automation YAML editor. Replace both placeholders privately.
+alias: Reborn Aqara button test
+triggers:
+  - trigger: webhook
+    webhook_id: REPLACE_WITH_YOUR_PRIVATE_WEBHOOK_ID
+    allowed_methods: [POST]
+    local_only: true
+conditions:
+  - condition: template
+    value_template: >
+      {{ trigger.json is mapping
+         and (trigger.json.get('device_id') | string) == 'REPLACE_WITH_DECIMAL_SLOT'
+         and trigger.json.get('action') in ['single', 'double', 'hold'] }}
+actions:
+  - action: logbook.log
+    data:
+      name: Reborn Aqara
+      message: "{{ trigger.json.action }}"
+mode: queued
+max: 10

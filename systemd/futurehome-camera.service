@@ -1,0 +1,28 @@
+[Unit]
+Description=Futurehome Reborn USB Camera Server
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+SupplementaryGroups=video
+
+EnvironmentFile=/etc/futurehome-reborn/camera.env
+ExecStart=/usr/bin/ustreamer \
+  --device=${CAMERA_DEVICE} \
+  --resolution=1280x720 \
+  --desired-fps=30 \
+  --format=JPEG \
+  --encoder=HW \
+  --host=127.0.0.1 \
+  --port=8080
+
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

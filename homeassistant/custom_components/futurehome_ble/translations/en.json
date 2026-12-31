@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Futurehome BLE","description":"Enter the Bluetooth adapter address reported in the bridge service log (not a peripheral address).","data":{"source":"Bluetooth adapter MAC address"}}},"error":{"invalid_mac":"Enter a valid MAC address."},"abort":{"already_configured":"This adapter is already configured."}}}

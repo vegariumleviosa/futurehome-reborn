@@ -1,0 +1,18 @@
+[Unit]
+Description=Futurehome Zigbee Bridge
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/futurehome-reborn/zigbee.env
+ExecStart=/usr/bin/python3 -u /opt/futurehome-zigbee/bridge.py
+DynamicUser=yes
+SupplementaryGroups=dialout
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
