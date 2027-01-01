@@ -5,6 +5,8 @@
 An independent, community-oriented project for repurposing a Futurehome Cube 2.0 EU as a local Home Assistant host. It provides Python bridges for the retained onboard BLE and Zigbee radio firmware, alongside deployment helpers for Z-Wave JS UI, a USB webcam and automated backups.
 
 > **Preview v0.1.0 — experimental.** The original implementation worked on one Cube. This generalized package has only undergone offline tests; installation on a second physical hub has not been validated. Do not install it over a working production system. This is not a replacement firmware image or an official Futurehome product.
+Developed by Vegar Rasmussen with AI-assisted development
+using OpenAI's ChatGPT 6.2 Sol
 
 ## Compatibility
 
