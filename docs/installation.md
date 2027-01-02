@@ -17,7 +17,7 @@ The Zigbee GPIO reset helper requires libgpiod **1.x** syntax. On newer systems 
 Install Home Assistant Container following the official installation guide:
 https://www.home-assistant.io/installation/linux
 
-Our helpers expect the following fresh container layout. Select a verified ARM64 Home Assistant tag compatible with the integration, not an untested future update; the original build used the mutable stable tag, and its exact version must still be recorded.
+Our helpers expect the following fresh container layout. Select a verified ARM64 Home Assistant tag compatible with the integration, not an untested future update; the owner’s updated setup reported Home Assistant 2026.12.4.
 
 ```bash
 sudo mkdir -p /opt/homeassistant/config
@@ -40,6 +40,8 @@ sudo ./install.sh ble
 sudo ./install.sh zigbee
 ```
 
-Choose only the components you need. The installer enables the selected service but does not start it during installation. Inspect settings first, start manually, then follow its dedicated guide. It refuses overwrites; it is not an upgrade or migration tool. If installation fails halfway, inspect the installed paths and service state before retrying. No automatic rollback is implemented.
+Choose only the components you need. The main installer enables the selected service but does not start it during installation. The optional system monitor is an exception: it starts its local API for installation checks. Inspect settings first, start manually, then follow its dedicated guide. It refuses overwrites; it is not an upgrade or migration tool. If installation fails halfway, inspect the installed paths and service state before retrying. No automatic rollback is implemented.
 
 Secrets created at installation reside on the device, never in this repository. Do not copy them into issue reports or Git. Do not execute this preview on a working installation as a test.
+
+After configuring Zigbee, start its bridge and restart HA when no backup is running. Add **Futurehome Zigbee** from Settings > Devices & services. For the optional system monitor, see [system](system.md).

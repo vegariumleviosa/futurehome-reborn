@@ -1,0 +1,23 @@
+title: Z-Wave Manager
+views:
+  - title: Z-Wave
+    path: zwave
+    icon: mdi:z-wave
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Z-Wave management
+          - type: button
+            name: Open native Z-Wave integration
+            icon: mdi:z-wave
+            tap_action:
+              action: navigate
+              navigation_path: /config/integrations/integration/zwave_js
+          # Replace these sample IDs with your own before enabling the cards.
+          # - type: tile
+          #   entity: sensor.example_node_status
+          # - type: tile
+          #   entity: button.example_node_ping

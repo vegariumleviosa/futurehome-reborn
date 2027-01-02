@@ -5,12 +5,13 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
     cat <<'HELP'
-Usage: sudo ./install.sh <ble|zigbee|camera|backup> [argument]
+Usage: sudo ./install.sh <ble|zigbee|camera|backup|system> [argument]
     ble       Existing Home Assistant container at /opt/homeassistant/config
     zigbee    Existing original EFR32MG12 firmware; no network reset
     camera    Argument: stable /dev/v4l/by-id/...-video-index0 path
+    system    Optional host monitor and admin controls (starts local API)
     backup    Argument: UUID of already-mounted ext4 drive at /mnt/futurehome-storage
-Installs and enables a selected service but does not start it.
+Installs and enables a selected service but does not start it (except system).
 Designed for a fresh Futurehome Cube 2.0 EU Armbian installation only.
 HELP
 }
@@ -68,9 +69,10 @@ case "$component" in
         shopt -s nullglob
         ports=(/dev/serial/by-id/*CP2102N*)
         [[ ${#ports[@]} == 1 ]] || die "Expected one CP2102N interface"
-        absent /opt/futurehome-zigbee "$unit/futurehome-zigbee.service" "$unit/futurehome-zigbee.service.d" /usr/local/sbin/futurehome-zigbee-init.sh "$config/zigbee.env"
+        absent /opt/futurehome-zigbee "$unit/futurehome-zigbee.service" "$unit/futurehome-zigbee.service.d" /usr/local/sbin/futurehome-zigbee-init.sh "$config/zigbee.env" /opt/homeassistant/config/custom_components/futurehome_zigbee /opt/homeassistant/config/.futurehome_zigbee_token /var/lib/futurehome-zigbee /var/lib/private/futurehome-zigbee
         install -d -m 0755 /opt/futurehome-zigbee
         put 0644 zigbee/bridge.py /opt/futurehome-zigbee/bridge.py
+        put 0644 zigbee/danalock_support.py /opt/futurehome-zigbee/danalock_support.py
         put 0644 zigbee/pair.py /opt/futurehome-zigbee/pair.py
         put 0755 zigbee/init.sh /usr/local/sbin/futurehome-zigbee-init.sh
         put 0644 systemd/futurehome-zigbee.service.d/init.conf "$unit/futurehome-zigbee.service.d/init.conf"
@@ -78,9 +80,20 @@ case "$component" in
         {
             printf 'ZIGBEE_WEBHOOK_ID='
             python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
-            printf 'AQARA_WEATHER_ID=\nAQARA_BUTTON_ID=\nZIGBEE_DEBUG=0\n'
+            printf 'ZIGBEE_ADMIN_TOKEN='
+            python3 -c 'import secrets; print(secrets.token_urlsafe(48))'
+            printf 'AQARA_WEATHER_SLOTS=\nAQARA_BUTTON_ID=\nDANALOCK_EUI=\nDANALOCK_SLOT=\n'
         } > "$config/zigbee.env"
+        sed -n 's/^ZIGBEE_ADMIN_TOKEN=//p' "$config/zigbee.env" > /opt/homeassistant/config/.futurehome_zigbee_token
+        chmod 0600 /opt/homeassistant/config/.futurehome_zigbee_token
+        install -d -m 0755 /opt/homeassistant/config/custom_components
+        cp -r homeassistant/custom_components/futurehome_zigbee /opt/homeassistant/config/custom_components/
+        chmod -R a+rX /opt/homeassistant/config/custom_components/futurehome_zigbee
         service=futurehome-zigbee.service
+        ;;
+    system)
+        ha_check
+        exec bash system/install.sh
         ;;
     camera)
         needed ustreamer

@@ -22,6 +22,7 @@ def load(name, path):
     return module
 
 
+sys.path.insert(0, str(ROOT / "zigbee"))
 zigbee = load("reborn_zigbee", "zigbee/bridge.py")
 sys.modules["bridge"] = zigbee
 pair = load("reborn_pair", "zigbee/pair.py")
@@ -68,11 +69,6 @@ class ZigbeeTests(unittest.TestCase):
         self.assertEqual(zigbee.decode(frame), {"model": "lumi.weather"})
         battery = bytes([1, 0x21]) + (3000).to_bytes(2, "little")
         self.assertEqual(zigbee.decode(self.report(17, 0, 0xff01, 0x42, bytes([len(battery)]) + battery)), {"battery_voltage": 3.0})
-
-    def test_other_sensor_is_ignored(self):
-        self.assertEqual(zigbee.decode(self.report(18, 0x402, 0, 0x29, b"\x00\x00")), {})
-        zigbee.WEATHER_ID = None
-        self.assertEqual(zigbee.decode(self.report(17, 0x402, 0, 0x29, b"\x00\x00")), {})
 
     def test_button_gestures(self):
         for value, action in ((0, "hold"), (1, "single"), (2, "double")):

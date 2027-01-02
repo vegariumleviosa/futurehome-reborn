@@ -1,0 +1,9 @@
+{
+  "domain": "futurehome_system",
+  "name": "Futurehome Reborn",
+  "version": "0.1.0",
+  "config_flow": true,
+  "documentation": "https://github.com/vegariumleviosa/futurehome-reborn",
+  "iot_class": "local_polling",
+  "codeowners": []
+}

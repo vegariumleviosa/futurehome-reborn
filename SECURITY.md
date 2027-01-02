@@ -1,3 +1,5 @@
 # Security
 
 This experimental project is intended for a trusted local host and network. RPC uses a per-install token, while UDP advertisements and the local camera/REST APIs are not authenticated. Never expose these ports or private backup files publicly. Generate unique credentials, restrict local filesystem access, keep separate physical access to locks and avoid deploying on safety-critical automation. If you find a vulnerability, avoid including secrets or exploit data in public issues. Contact the repository maintainer privately using their published contact channel (if configured). No security response SLA is promised.
+
+The Zigbee management API and system API use separate per-install credentials and bind to loopback. HA system actions require an authenticated administrator; keep pairing and lock controls restricted to trusted users. Dashboard confirmation is not a security boundary. Never publish a live source export without checking for identifiers, credentials, or deployment-specific settings.

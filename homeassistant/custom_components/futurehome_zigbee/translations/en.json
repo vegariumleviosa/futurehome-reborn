@@ -1,0 +1,1 @@
+{"config":{"step":{"user":{"title":"Futurehome Zigbee","description":"Connect to the local Futurehome Reborn Zigbee bridge. The private management credential must already be installed."}},"error":{"cannot_connect":"Cannot connect to the local management bridge. Check the service and token file."},"abort":{"already_configured":"This local bridge is already configured."}}}

@@ -1,0 +1,18 @@
+[Unit]
+Description=Futurehome Reborn System Monitoring
+After=network.target
+
+[Service]
+Type=simple
+User=futurehome-system
+Group=futurehome-system
+EnvironmentFile=/etc/futurehome-system.env
+ExecStart=/usr/bin/python3 -u /opt/futurehome-system/bridge.py
+Restart=on-failure
+RestartSec=5
+PrivateTmp=yes
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

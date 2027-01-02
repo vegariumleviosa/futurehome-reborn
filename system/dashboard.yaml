@@ -1,0 +1,196 @@
+title: Futurehome Reborn
+views:
+- title: System
+  path: system
+  icon: mdi:server
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Systemhelse
+      icon: mdi:server
+    - type: gauge
+      entity: sensor.futurehome_reborn_cpu_temperature
+      name: CPU-temperatur
+      min: 0
+      max: 100
+      severity:
+        green: 0
+        yellow: 70
+        red: 85
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: gauge
+      entity: sensor.futurehome_reborn_cpu_usage
+      name: CPU-bruk
+      min: 0
+      max: 100
+      severity:
+        green: 0
+        yellow: 70
+        red: 90
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: gauge
+      entity: sensor.futurehome_reborn_memory_usage
+      name: Minnebruk
+      min: 0
+      max: 100
+      severity:
+        green: 0
+        yellow: 70
+        red: 90
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: gauge
+      entity: sensor.futurehome_reborn_root_usage
+      name: Intern lagring
+      min: 0
+      max: 100
+      severity:
+        green: 0
+        yellow: 75
+        red: 90
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: tile
+      entity: sensor.futurehome_reborn_root_free
+      name: Ledig intern lagring
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_uptime
+      name: Oppetid (timer)
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_wifi_signal
+      name: Wi-Fi-signal
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: heading
+      heading: Radio og tjenester
+      icon: mdi:access-point-network
+    - type: tile
+      entity: sensor.futurehome_reborn_zigbee
+      name: Zigbee-tjeneste
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_ble
+      name: Bluetooth-tjeneste
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_z_wave
+      name: Z-Wave WebSocket
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_home_assistant
+      name: Home Assistant TCP
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_camera
+      name: Kameratjeneste
+      grid_options:
+        columns: 6
+        rows: 1
+  - type: grid
+    cards:
+    - type: heading
+      heading: USB og backup
+      icon: mdi:usb-flash-drive
+    - type: tile
+      entity: sensor.futurehome_reborn_usb
+      name: USB-montert
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: tile
+      entity: sensor.futurehome_reborn_usb_free
+      name: Ledig USB
+      grid_options:
+        columns: 6
+        rows: 1
+    - type: gauge
+      entity: sensor.futurehome_reborn_usb_usage
+      name: USB-bruk
+      min: 0
+      max: 100
+      severity:
+        green: 0
+        yellow: 75
+        red: 90
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: entities
+      title: Backupstatus
+      show_header_toggle: false
+      entities:
+      - entity: sensor.futurehome_reborn_backup
+        name: Tjeneste
+      - entity: sensor.futurehome_reborn_backup_timer
+        name: Automatisk backup
+      - entity: sensor.futurehome_reborn_backup_result
+        name: Siste resultat (denne oppstarten)
+      - entity: sensor.futurehome_reborn_backup_last_run
+        name: Siste kjøring (denne oppstarten)
+      - entity: sensor.futurehome_reborn_backup_next_run
+        name: Neste planlagte kjøring
+      grid_options:
+        columns: 12
+        rows: auto
+    - type: heading
+      heading: Systemkontroller
+      icon: mdi:cog
+    - type: button
+      name: Kjør backup nå
+      icon: mdi:backup-restore
+      tap_action:
+        action: perform-action
+        perform_action: futurehome_system.backup
+        confirmation:
+          text: Starte backup på USB? Home Assistant og Z-Wave blir utilgjengelige
+            en kort stund.
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: button
+      name: Start sentralen på nytt
+      icon: mdi:restart
+      tap_action:
+        action: perform-action
+        perform_action: futurehome_system.reboot
+        confirmation:
+          text: Er du sikker på at du vil starte hele Futurehome-sentralen på nytt?
+      grid_options:
+        columns: 12
+        rows: 2
+    - type: button
+      name: Slå av sentralen
+      icon: mdi:power
+      tap_action:
+        action: perform-action
+        perform_action: futurehome_system.shutdown
+        confirmation:
+          text: Er du sikker på at du vil slå av sentralen? Du må normalt koble fra
+            og til strømmen for å starte den igjen.
+      grid_options:
+        columns: 12
+        rows: 2

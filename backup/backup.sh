@@ -108,14 +108,15 @@ fi
 
 echo "=== CREATING BACKUP ==="
 
+paths=(opt etc boot usr/local root)
+# Preserve the Zigbee registry and pending-join marker, not only its symlink.
+for path in var/lib/futurehome-zigbee var/lib/private/futurehome-zigbee; do
+    if [[ -e "/$path" || -L "/$path" ]]; then paths+=("$path"); fi
+done
 tar --numeric-owner --acls --xattrs \
     -czf "$STAGE/config.tar.gz" \
     -C / \
-    opt \
-    etc \
-    boot \
-    usr/local \
-    root
+    "${paths[@]}"
 
 echo "=== RESTARTING CONTAINERS ==="
 

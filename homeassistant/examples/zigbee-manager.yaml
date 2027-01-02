@@ -1,0 +1,34 @@
+title: Zigbee Pairing
+views:
+  - title: Zigbee
+    path: zigbee
+    icon: mdi:zigbee
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Pairing
+          # Verify entity IDs in your installation before using this example.
+          - type: tile
+            entity: sensor.futurehome_zigbee_pairing_status
+            name: Pairing status
+          - type: button
+            name: Start pairing (60 seconds)
+            icon: mdi:plus-network
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.futurehome_zigbee_start_pairing_60_seconds
+              confirmation:
+                text: Open the network for pairing? Be present to verify closure.
+          - type: button
+            name: Stop pairing
+            icon: mdi:close-network
+            tap_action:
+              action: perform-action
+              perform_action: button.press
+              target:
+                entity_id: button.futurehome_zigbee_stop_pairing

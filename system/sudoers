@@ -1,0 +1,1 @@
+futurehome-system ALL=(root) NOPASSWD: /usr/local/sbin/futurehome-system-action backup, /usr/local/sbin/futurehome-system-action reboot, /usr/local/sbin/futurehome-system-action shutdown

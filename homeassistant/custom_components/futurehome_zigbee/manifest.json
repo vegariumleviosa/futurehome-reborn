@@ -1,0 +1,11 @@
+{
+  "domain": "futurehome_zigbee",
+  "name": "Futurehome Zigbee",
+  "version": "0.3.0",
+  "config_flow": true,
+  "documentation": "https://github.com/vegariumleviosa/futurehome-reborn",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "requirements": [],
+  "codeowners": []
+}

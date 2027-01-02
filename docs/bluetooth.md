@@ -13,6 +13,6 @@ Find the line `Bluetooth adapter:` and note the adapter MAC address privately. R
 
 The installer creates a private token at `/opt/futurehome-ble/rpc_token` and a matching private copy at `/opt/homeassistant/config/.futurehome_ble_token`. Do not share either. Check the HA container can read its copy; the example assumes the default root-run HA Container. For a customized container user, adjust ownership safely while keeping no other-user permission.
 
-Supported paths in the original code include GATT service discovery, read, response write, and notifications. Pairing/unpairing, descriptors and writes without response are not implemented. A separate compatible HA device integration may be required (e.g. a Danalock integration). This project does not bundle third-party lock software, credentials or install codes; lock operation was tested in the original owner setup only.
+Supported paths in the original code include GATT service discovery, read, response write, and notifications. Pairing/unpairing, descriptors and writes without response are not implemented. A separate compatible HA device integration may be required (e.g. a Danalock integration). This project does not bundle third-party lock software, credentials or install codes; BLE lock control was not reliable enough to recommend. The separately implemented Zigbee Danalock preview is the tested control path.
 
 If no advertisements arrive, check the radio overlay, power, UART ownership and the configured adapter MAC. Do not expose the local bridge ports through port forwarding.

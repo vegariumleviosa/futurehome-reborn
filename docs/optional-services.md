@@ -33,3 +33,7 @@ systemctl list-timers futurehome-backup.timer
 ```
 
 Default schedule is 04:00 in the host's configured time zone, with a catch-up run if a scheduled backup was missed. Configure host timezone or override OnCalendar explicitly as needed. Seven verified copies are kept. The service stops and restarts the expected containers; home automation will be interrupted briefly. See [recovery](recovery.md).
+
+## System monitoring
+
+See [system.md](system.md) for the optional local health and administration integration.

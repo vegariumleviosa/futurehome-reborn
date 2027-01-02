@@ -1,0 +1,9 @@
+backup:
+  name: Start backup
+  description: Request the existing USB backup service. Home Assistant will temporarily go offline.
+reboot:
+  name: Reboot cube
+  description: Request a graceful reboot of the Futurehome cube.
+shutdown:
+  name: Shutdown cube
+  description: Request a graceful poweroff of the Futurehome cube.
